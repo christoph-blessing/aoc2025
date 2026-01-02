@@ -17,8 +17,9 @@ func main() {
 	text := string(bytes)
 
 	dial := 50
-	dialMax := 100
-	count := 0
+	dialMax := 99
+	part1Count := 0
+	part2Count := 0
 
 	lines := strings.Split(text, "\n")
 	for _, line := range lines {
@@ -33,23 +34,38 @@ func main() {
 			log.Fatal(err)
 		}
 
-		remainder := distance % dialMax
-		if direction == "L" {
-			dial -= remainder
-		} else {
-			dial += remainder
+		points := make([]int, 0, distance)
+		for i := 1; i <= distance; i++ {
+			switch direction {
+			case "L":
+				dial -= 1
+			case "R":
+				dial += 1
+			default:
+				log.Fatal("Unknown direction")
+			}
+
+			switch dial {
+			case -1:
+				dial = 99
+			case dialMax + 1:
+				dial = 0
+			}
+
+			points = append(points, dial)
 		}
 
-		if dial < 0 {
-			dial += dialMax
-		} else if dial >= dialMax {
-			dial -= dialMax
+		if points[len(points)-1] == 0 {
+			part1Count += 1
 		}
 
-		if dial == 0 {
-			count += 1
+		for _, v := range points {
+			if v == 0 {
+				part2Count += 1
+			}
 		}
 	}
 
-	fmt.Printf("Answer: %d\n", count)
+	fmt.Printf("Part 1: %d\n", part1Count)
+	fmt.Printf("Part 2: %d\n", part2Count)
 }
