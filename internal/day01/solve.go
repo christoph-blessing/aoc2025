@@ -80,7 +80,7 @@ func (v Solver) Part2() (int, error) {
 }
 
 func readInputLines() ([]string, error) {
-	bytes, err := os.ReadFile("inputs/day1.txt")
+	bytes, err := os.ReadFile("inputs/day01.txt")
 	if err != nil {
 		return nil, err
 	}
