@@ -3,6 +3,7 @@ package aoc
 import (
 	"fmt"
 	"github.com/christoph-blessing/aoc2025/internal/day01"
+	"github.com/christoph-blessing/aoc2025/internal/day02"
 )
 
 type UnknownPart int
@@ -40,4 +41,5 @@ type Solver interface {
 
 var registry = map[int]Solver{
 	1: day01.Solver{},
+	2: day02.Solver{},
 }
